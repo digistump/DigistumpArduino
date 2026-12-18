@@ -151,7 +151,7 @@ void DigiCDCDevice::usbBegin()
 void DigiCDCDevice::usbPollWrapper()
 {
     usbPoll();
-    while((!(RingBuffer_IsEmpty(&txBuf)))&&(index<9))
+    while((!(RingBuffer_IsEmpty(&txBuf)))&&(index < HW_CDC_BULK_IN_SIZE))
     {
         tmp[index++] = RingBuffer_Remove(&txBuf);
     }
